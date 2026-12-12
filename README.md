@@ -15,6 +15,15 @@
   <sub><a href="https://i12bp8.github.io/clearwave-site/lab/#apps">Catalog</a> &nbsp; · &nbsp; <a href="https://i12bp8.github.io/clearwave-site/docs.html#doc-apps">App guide</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-firmware">Firmware</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md">Contribute</a></sub>
 </p>
 
+> [!CAUTION]
+> **Only transmit where your licence allows it.** These apps only receive, but the
+> radio they run on can transmit. You alone are responsible for any transmission:
+> use only the frequencies, power levels and modes that your amateur radio licence,
+> or a licence-free service such as PMR446, permits in your country. Unlicensed
+> transmission can interfere with emergency, aviation and maritime services and can
+> lead to fines or confiscation of equipment. See the
+> [transmit guide](https://github.com/i12bp8/clearwave-firmware/blob/main/docs/transmit.md).
+
 ## Pick a starting point
 
 Try **Channel Scout** in Radio Lab. Press ↑ and change the signal slider to
