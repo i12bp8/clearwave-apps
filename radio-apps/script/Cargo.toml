@@ -1,0 +1,21 @@
+[package]
+name = "script"
+version = "1.0.0"
+build = "../sdk/build-app.rs"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Programmable receiver and screen"
+
+[[bin]]
+name = "script"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Lab Script"
+runtime = true

@@ -1,0 +1,12 @@
+# Installable ClearWave apps. A workspace of its own: these build only for the
+# radio (thumbv6m-none-eabi) and are linked to run from the app code window.
+[workspace]
+members = ["sdk", "signal-meter", "ais", "sstv", "script"]
+resolver = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false

@@ -1,0 +1,5 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+rustflags = ["-C", "target-cpu=cortex-m0plus", "-C", "link-arg=-Tapp.x", "-C", "relocation-model=static"]

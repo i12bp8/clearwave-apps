@@ -1,0 +1,20 @@
+[package]
+name = "ais"
+version = "1.0.0"
+build = "../sdk/build-app.rs"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Vessel positions and speed on AIS 1 or 2. For experiments only."
+
+[[bin]]
+name = "ais"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "AIS RX"
