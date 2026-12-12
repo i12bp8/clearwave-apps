@@ -1,12 +1,40 @@
-# ClearWave apps
+<a href="https://i12bp8.github.io/clearwave-site/lab/#create"><img width="100%" alt="ClearWave apps for the Quansheng UV-K5(8) V3" src="cover.svg"></a>
 
-Build a receiver app for the 128 × 64 display on a Quansheng UV-K5(8) V3.
-Start with [Signal Meter](radio-apps/signal-meter/src/main.rs) for tuning and drawing,
-[AIS RX](radio-apps/ais/src/decoder.rs) for packet decoding, or
-[SSTV RX](radio-apps/sstv/src/decoder.rs) for line-by-line images.
-[Lab scripts](radio-apps/script/src/engine.rs) run the same instructions on the device and in WebAssembly.
+<p align="center">
+  <strong>Open-source receiver apps and a Rust SDK for ClearWave</strong>
+</p>
 
-[Try Radio Lab](https://i12bp8.github.io/clearwave-site/lab/#create) · [App guide](https://i12bp8.github.io/clearwave-site/docs.html#doc-apps) · [Firmware](https://github.com/i12bp8/clearwave-firmware)
+<p align="center">
+  <a href="https://github.com/i12bp8/clearwave-apps/actions/workflows/check.yml"><img alt="Build status" src="https://github.com/i12bp8/clearwave-apps/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/i12bp8/clearwave-firmware/releases"><img alt="Experimental beta" src="https://img.shields.io/badge/firmware-experimental%20beta-ff893f?labelColor=203434"></a>
+  <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache%202.0-88c7b5?labelColor=203434"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://i12bp8.github.io/clearwave-site/lab/#create">Open the script editor →</a></strong><br>
+  <sub><a href="https://i12bp8.github.io/clearwave-site/lab/#apps">Catalog</a> &nbsp; · &nbsp; <a href="https://i12bp8.github.io/clearwave-site/docs.html#doc-apps">App guide</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-firmware">Firmware</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md">Contribute</a></sub>
+</p>
+
+## Pick a starting point
+
+Try **Channel Scout** in Radio Lab. Press ↑ and change the signal slider to
+test your screen with no cable. Save an editable `.cw` file or download a
+compiled `.cwa` package. The browser and the radio share the
+[script engine](radio-apps/script/src/engine.rs).
+
+| Example | What it does | Where to start |
+| --- | --- | --- |
+| Signal Meter | Displays signal history and peak hold | [Keypad and drawing](radio-apps/signal-meter/src/main.rs) |
+| AIS RX | Reads selected vessel position reports on one AIS channel at a time | [Frame decoder](radio-apps/ais/src/decoder.rs) |
+| SSTV RX | Draws monochrome Robot and PD pictures line by line | [Image decoder](radio-apps/sstv/src/decoder.rs) |
+
+> [!IMPORTANT]
+> The receivers have software tests only. Never use AIS RX for navigation.
+> Native apps run with full device access. Review code before installing.
+
+**64 slots** at most, **4,092 bytes** of code and **4,000 bytes** of assets per
+app. At capacity, a matching title can still be updated. Protected slots stay
+untouched. The SDK provides receive operations only.
 
 ## Build locally
 
@@ -32,11 +60,9 @@ Builds are offline once Rust is installed. No programming cable is needed.
    include a screen capture and report the code size in your pull request.
    Submit sources and required assets. The catalog is generated after review.
 
-Native code runs with device privileges. The SDK offers receive operations only.
-Review hardware access and provenance before trusting an app. The 4,092-byte code
-limit excludes up to 4,000 bytes of read-only assets. Leave room on the shared stack.
-The examples have been exercised in software. Radio reception still needs field testing.
+See [submission guidelines](https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md)
+for test fixtures and review criteria.
 
-## Development disclosure
+---
 
-Agentic AI assisted with development of the firmware, SDK, apps and tests.
+**Development disclosure** · Agentic AI helped develop the firmware, SDK, apps and tests.
