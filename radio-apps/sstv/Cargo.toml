@@ -1,0 +1,23 @@
+[package]
+name = "sstv"
+version = "1.0.1"
+build = "../sdk/build-app.rs"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Receive monochrome Robot 36/72 and PD120/180 pictures on the current FM frequency."
+
+[[bin]]
+name = "sstv"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "SSTV RX"
+github = "i12bp8"
+category = "Decode"
+controls = "Star selects the picture mode. M restarts reception."

@@ -10,6 +10,9 @@ MEMORY
 
 ENTRY(cw_app_main);
 
+/* The SDK's API pointer, for the panic screen: the window's last word. */
+__cw_api_slot = ORIGIN(CODE) + LENGTH(CODE);
+
 SECTIONS
 {
   .text ORIGIN(CODE) :

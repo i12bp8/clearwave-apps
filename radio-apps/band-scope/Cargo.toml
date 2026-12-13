@@ -1,0 +1,25 @@
+[package]
+name = "band-scope"
+version = "0.2.0"
+description = "A live spectrum with peak hold and a four-shade waterfall. Zoom, scroll and listen to the strongest signal."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Band Scope"
+github = "i12bp8"
+category = "Explore"
+api = 4
+big = true
+buttons = [
+    { keys = ["UP", "DOWN"], action = "Move the centre frequency." },
+    { keys = ["SIDE 1", "SIDE 2"], action = "Zoom out or in: 6.25, 12.5, 25 or 100 kHz per pixel." },
+    { keys = ["M"], action = "Listen to the strongest signal. Press again to scan." },
+    { keys = ["*"], action = "Hold to centre on the strongest signal." },
+    { keys = ["EXIT"], action = "Close." },
+]

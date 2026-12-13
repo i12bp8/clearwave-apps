@@ -1,0 +1,22 @@
+[package]
+name = "signal-meter"
+version = "1.0.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Signal level meter with a peak hold and a 25-second history"
+
+[[bin]]
+name = "signal-meter"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Signal Meter"
+github = "i12bp8"
+category = "Measure"
+controls = "Up and Down tune. M toggles audio. Star clears the peak."

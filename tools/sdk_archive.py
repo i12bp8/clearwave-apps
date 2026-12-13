@@ -7,12 +7,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["rust-toolchain.toml", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md",
-         "firmware/core/src/app.rs", "radio-apps/.cargo/config.toml",
+         "firmware/core/src/app.rs", "firmware/core/src/runtime.rs", "radio-apps/.cargo/config.toml",
          "radio-apps/Cargo.lock", "radio-apps/Cargo.toml", "radio-apps/README.md",
          "tools/build_apps.sh", "tools/pack_app.py", "tools/app_catalog.py",
          "radio-apps/instruments.rs", "radio-apps/widget.rs",
          "radio-apps/*/Cargo.toml", "radio-apps/*/build*.rs", "radio-apps/*/src/**/*.rs",
-         "radio-apps/*/app.x", "radio-apps/*/preview.pbm", "radio-apps/*/assets.bin"]
+         "radio-apps/sdk/RUNTIME.md", "radio-apps/sdk/app-big.x", "radio-apps/*/app.x", "radio-apps/*/preview.pbm", "radio-apps/*/assets.bin"]
 
 
 def archive(out):
@@ -28,9 +28,9 @@ def archive(out):
         }.items():
             package.writestr(zipfile.ZipInfo("clearwave-sdk/" + name), data)
         for pattern in ["rust-toolchain.toml", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md",
-                        "firmware/core/src/app.rs", "radio-apps/.cargo/config.toml",
-                        "radio-apps/sdk/Cargo.toml", "radio-apps/sdk/src/*.rs",
-                        "radio-apps/sdk/app.x", "radio-apps/sdk/build-app.rs",
+                        "firmware/core/src/app.rs", "firmware/core/src/runtime.rs", "radio-apps/.cargo/config.toml",
+                        "radio-apps/sdk/Cargo.toml", "radio-apps/sdk/RUNTIME.md", "radio-apps/sdk/src/*.rs",
+                        "radio-apps/sdk/app.x", "radio-apps/sdk/app-big.x", "radio-apps/sdk/build-app.rs",
                         "tools/pack_app.py", "tools/app_catalog.py", "tools/clearapp.py", "tools/build_apps.sh"]:
             for file in sorted(ROOT.glob(pattern)):
                 if file.resolve() != file or "target" in file.relative_to(ROOT).parts:

@@ -1,0 +1,23 @@
+[package]
+name = "starter-scanner"
+version = "0.1.0"
+description = "Starter template: sweep a band with tune and rssi, draw bars, pick a peak and listen."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Scanner starter"
+github = "i12bp8"
+category = "Explore"
+buttons = [
+    { keys = ["UP", "DOWN"], action = "Move the cursor across the sweep." },
+    { keys = ["M"], action = "Listen at the cursor, or go back to sweeping." },
+    { keys = ["1"], action = "Change the channel spacing (and so the span)." },
+    { keys = ["*"], action = "Jump the cursor to the strongest bar." },
+    { keys = ["EXIT"], action = "Close the app." },
+]

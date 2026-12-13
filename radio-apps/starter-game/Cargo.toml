@@ -1,0 +1,21 @@
+[package]
+name = "starter-game"
+version = "0.1.0"
+description = "Starter template: a keypad reaction game with a saved high score."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Keypad game"
+github = "i12bp8"
+category = "Other"
+buttons = [
+    { keys = ["1–9"], action = "Hit the lit square: the keypad is the 3 × 3 grid." },
+    { keys = ["M"], action = "Start a new game after game over." },
+    { keys = ["EXIT"], action = "Close the app (a new high score is saved)." },
+]

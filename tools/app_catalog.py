@@ -47,7 +47,8 @@ def main(apps, out):
             sys.exit(f"{manifest}: only the script engine may be the runtime")
         elf = apps / "target/thumbv6m-none-eabi/release" / meta["name"]
         assets = manifest.parent / "assets.bin"
-        data = package(elf, title, meta["version"], assets.read_bytes() if assets.exists() else b"")
+        data = package(elf, title, meta["version"], assets.read_bytes() if assets.exists() else b"",
+                       meta["metadata"]["clearwave"].get("api", 2))
         file = f"{meta['name']}.cwa"
         (out / file).write_bytes(data)
         if meta["metadata"]["clearwave"].get("runtime"):

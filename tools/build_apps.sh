@@ -9,7 +9,8 @@ if [[ -x "$root/.reference/cargo-home/bin/cargo" ]]; then
     export PATH="$CARGO_HOME/bin:$PATH"
 fi
 # Keep build paths out of public images and panic locations.
-export RUSTFLAGS="-Ctarget-cpu=cortex-m0plus -Clink-arg=-Tapp.x -Crelocation-model=static --remap-path-prefix=$root=/clearwave"
+# Each app's build script picks its linker script (app.x, or app-big.x for big apps).
+export RUSTFLAGS="-Ctarget-cpu=cortex-m0plus -Crelocation-model=static --remap-path-prefix=$root=/clearwave"
 export SOURCE_DATE_EPOCH=0
 (cd "$root/radio-apps" && cargo build --locked --offline --release)
 out="$root/target/app-candidates"

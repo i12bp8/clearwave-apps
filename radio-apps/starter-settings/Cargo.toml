@@ -1,0 +1,21 @@
+[package]
+name = "starter-settings"
+version = "0.1.0"
+description = "Starter template: a settings menu kept in the 32-byte store, with text from packaged assets."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Settings starter"
+github = "i12bp8"
+category = "Other"
+buttons = [
+    { keys = ["UP", "DOWN"], action = "Choose a setting." },
+    { keys = ["M"], action = "Change the chosen setting." },
+    { keys = ["EXIT"], action = "Save any changes and close." },
+]

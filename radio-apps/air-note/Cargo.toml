@@ -1,0 +1,24 @@
+[package]
+name = "air-note"
+version = "0.1.0"
+description = "Exchange short public text notes between two radios using audible DTMF. No encryption or delivery receipt."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Air Note"
+github = "i12bp8"
+category = "Other"
+api = 4
+big = true
+buttons = [
+    { keys = ["0–9"], action = "Multi-tap to type." },
+    { keys = ["*"], action = "Erase one character." },
+    { keys = ["M"], action = "Review, then press M again to send." },
+    { keys = ["EXIT"], action = "Cancel review or close." },
+]

@@ -1,0 +1,23 @@
+[package]
+name = "noise-lab"
+version = "1.0.0"
+build = "../sdk/build-app.rs"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Chart the distribution of signal levels and estimate the quiet floor on a channel."
+
+[[bin]]
+name = "noise-lab"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Noise Lab"
+github = "i12bp8"
+category = "Measure"
+controls = "M pauses sampling. Star resets the histogram."

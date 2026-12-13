@@ -1,7 +1,7 @@
 <a href="https://i12bp8.github.io/clearwave-site/lab/#create"><img width="100%" alt="ClearWave apps for the Quansheng UV-K5(8) V3" src="cover.svg"></a>
 
 <p align="center">
-  <strong>Open-source receiver apps and a Rust SDK for ClearWave</strong>
+  <strong>Open-source radio apps and a Rust SDK for ClearWave</strong>
 </p>
 
 <p align="center">
@@ -16,13 +16,16 @@
 </p>
 
 > [!CAUTION]
-> **Only transmit where your licence allows it.** These apps only receive, but the
-> radio they run on can transmit. You alone are responsible for any transmission:
+> **Only transmit where your licence allows it.** Some examples request transmission on a transmit build. You alone are responsible for any transmission:
 > use only the frequencies, power levels and modes that your amateur radio licence,
 > or a licence-free service such as PMR446, permits in your country. Unlicensed
 > transmission can interfere with emergency, aviation and maritime services and can
 > lead to fines or confiscation of equipment. See the
 > [transmit guide](https://github.com/i12bp8/clearwave-firmware/blob/main/docs/transmit.md).
+
+## API 5 preview
+
+[Try Pulse in the simulator](https://i12bp8.github.io/clearwave-site/?demo=pulse) or see the [runtime reference](radio-apps/sdk/RUNTIME.md). The beta.11 installer supports API levels 1 and 2. Use the simulator for newer examples. The [firmware repository](https://github.com/i12bp8/clearwave-firmware/tree/main/simulator/runner) hosts the headless runner.
 
 ## Pick a starting point
 
@@ -39,9 +42,7 @@ Open [Apps in Lab](https://i12bp8.github.io/clearwave-site/lab/#apps) to add FM 
 
 Native apps have full access to the radio. Only install software you trust.
 
-**64 slots** at most, **4,092 bytes** of code and **4,000 bytes** of assets per
-app. At capacity, a matching title can still be updated. Protected slots stay
-untouched. The SDK provides receive operations only.
+Classic apps have 4,092 bytes of code and 4,000 bytes of assets. Big apps share 8,093 bytes between code and assets. API 5 lets multiple installed modules share a single RAM window.
 
 ## Build locally
 
@@ -54,7 +55,7 @@ rustup toolchain install 1.92.0 --profile minimal --target thumbv6m-none-eabi
 bash tools/build_apps.sh
 ```
 
-Builds go to `target/app-candidates/`. The candidate catalog and packages stay outside the site. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
+Builds go to `target/app-candidates/`. The installer catalog only accepts reviewed packages. Selected examples have a separate browser preview. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
 Builds are offline once Rust is installed. No programming cable is needed.
 
 ## Add an app

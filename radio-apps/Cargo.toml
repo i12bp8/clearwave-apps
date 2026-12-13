@@ -1,7 +1,36 @@
 # Installable ClearWave apps. A workspace of its own: these build only for the
 # radio (thumbv6m-none-eabi) and are linked to run from the app code window.
 [workspace]
-members = ["sdk", "script", "fm-radio"]
+members = ["sdk", "band-scope", "dtmf-beacon", "widgets", "signal-meter", "ais", "sstv", "script",
+    "acars", "pocsag", "air-note",
+    "pulse-scope", "pulse-log",
+    "audio-scope",
+    "sound-falls",
+    "tone-tuner",
+    "tone-pad",
+    "morse-lens",
+    "band-falls",
+    "peak-scout",
+    "twin-watch",
+    "burst-log",
+    "noise-lab",
+    "stopwatch",
+    "countdown",
+    "counter",
+    "cable-import",
+    "last-heard",
+    "spectrum",
+    "fox-hunt",
+    "fm-radio",
+    "flight-cards",
+    "cw-reader",
+    "aprs-rx",
+    "dtmf-reader",
+    "starter-scanner",
+    "starter-morse",
+    "starter-game",
+    "starter-settings",
+]
 resolver = "3"
 
 [profile.release]

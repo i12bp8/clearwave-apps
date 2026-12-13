@@ -7,5 +7,7 @@ if [[ -x .reference/cargo-home/bin/cargo ]]; then
     export PATH="$CARGO_HOME/bin:$PATH"
 fi
 mkdir -p target
+rustc --edition 2024 --test radio-apps/widgets/src/lib.rs -o target/widget-tests
+target/widget-tests
 rustc --edition 2024 --test radio-apps/tests.rs -o target/app-tests
 target/app-tests
