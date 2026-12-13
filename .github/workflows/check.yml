@@ -19,4 +19,4 @@ jobs:
           bash tools/test_apps.sh
           bash tools/build_apps.sh
           python3 tools/sdk_archive.py sdk.zip
-          cat simulator/web/apps/catalog.json
+          cat target/app-candidates/catalog.json

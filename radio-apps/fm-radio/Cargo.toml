@@ -1,0 +1,27 @@
+[package]
+name = "fm-radio"
+version = "0.3.0"
+description = "Scan 64–108 MHz, browse station peaks and keep up to 15 favorites."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "FM radio"
+github = "i12bp8"
+category = "Audio"
+buttons = [
+    { keys = ["M"], action = "Find a station when quiet. During playback, save or remove a favorite." },
+    { keys = ["SIDE 1"], action = "Seek the next station." },
+    { keys = ["SIDE 2"], action = "Scan the whole band and play the strongest station." },
+    { keys = ["UP", "DOWN"], action = "Browse peaks after a scan or move in 0.1 MHz steps." },
+    { keys = ["F"], action = "Switch between peaks and fine tuning." },
+    { keys = ["*"], action = "Next favorite, or backspace while entering a frequency." },
+    { keys = ["0–9", "M"], sequence = true, action = "Tune directly. Enter 995 for 99.5 MHz." },
+    { keys = ["M"], action = "During a scan, stop and listen here." },
+    { keys = ["EXIT"], action = "Cancel a scan or entry. Otherwise save and close." },
+]

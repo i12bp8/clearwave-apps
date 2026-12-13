@@ -130,7 +130,7 @@ impl Radio {
     pub fn present(&self) {
         (self.0.present)()
     }
-    /// Tune the receiver (10 Hz units, 1.8–1300 MHz). False when refused.
+    /// Tune the receiver (10 Hz units, 18–1300 MHz). False when refused.
     pub fn tune(&self, frequency_10hz: u32, modulation: Modulation) -> bool {
         (self.0.tune)(frequency_10hz, modulation as u8)
     }
@@ -167,6 +167,15 @@ impl Radio {
     pub fn save(&self, store: &[u8; STORE_BYTES]) -> bool {
         (self.0.store_save)(store.as_ptr())
     }
+    /// Tune broadcast FM in 100 kHz steps, 875 through 1080.
+    pub fn broadcast(&self, tenths: u16, audible: bool) {
+        (self.0.broadcast)(tenths, audible)
+    }
+    pub fn broadcast_locked(&self) -> bool { (self.0.broadcast_locked)() }
+    /// Recent activity in 10 Hz units, newest first. Zero ends the list.
+    pub fn activity(&self, index: u8) -> u32 { (self.0.activity)(index) }
+    /// Request the owner-only import consent screen after returning.
+    pub fn review_import(&self) { (self.0.review_import)() }
     /// The frequency the radio was on when the app started, 10 Hz units.
     pub fn frequency(&self) -> u32 {
         (self.0.frequency)()
@@ -275,3 +284,6 @@ impl Radio {
         }
     }
 }
+
+pub mod panel;
+pub mod dsp;

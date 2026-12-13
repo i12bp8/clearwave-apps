@@ -31,15 +31,13 @@ test your screen with no cable. Save an editable `.cw` file or download a
 compiled `.cwa` package. The browser and the radio share the
 [script engine](radio-apps/script/src/engine.rs).
 
-| Example | What it does | Where to start |
-| --- | --- | --- |
-| Signal Meter | Displays signal history and peak hold | [Keypad and drawing](radio-apps/signal-meter/src/main.rs) |
-| AIS RX | Reads selected vessel position reports on one AIS channel at a time | [Frame decoder](radio-apps/ais/src/decoder.rs) |
-| SSTV RX | Draws monochrome Robot and PD pictures line by line | [Image decoder](radio-apps/sstv/src/decoder.rs) |
+## FM Radio
 
-> [!IMPORTANT]
-> The receivers have software tests only. Never use AIS RX for navigation.
-> Native apps run with full device access. Review code before installing.
+Open [Apps in Lab](https://i12bp8.github.io/clearwave-site/lab/#apps) to add FM Radio. Press M then 5 on your radio. The button guide shows how to seek a station, scan the band and save favorites.
+
+[FM Radio source](radio-apps/fm-radio/src/main.rs) · [Button metadata](radio-apps/fm-radio/Cargo.toml)
+
+Native apps have full access to the radio. Only install software you trust.
 
 **64 slots** at most, **4,092 bytes** of code and **4,000 bytes** of assets per
 app. At capacity, a matching title can still be updated. Protected slots stay
@@ -56,18 +54,26 @@ rustup toolchain install 1.92.0 --profile minimal --target thumbv6m-none-eabi
 bash tools/build_apps.sh
 ```
 
-Open `simulator/web/apps/catalog.json` for names, versions, package sizes and checksums.
+Builds go to `target/app-candidates/`. The candidate catalog and packages stay outside the site. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
 Builds are offline once Rust is installed. No programming cable is needed.
 
 ## Add an app
 
-1. Copy `radio-apps/signal-meter` to a new directory. Update the package name,
+1. Run `python3 tools/clearapp.py new Laps --github YOUR_LOGIN`. Update the package name,
    binary name, description and display title. The package and directory names must match.
-2. Add the directory to `radio-apps/Cargo.toml`. Run `cargo generate-lockfile --offline`
+   Set `github = "your-username"` under `[package.metadata.clearwave]` in the
+   app’s `Cargo.toml`. Use the author’s GitHub login without the @ sign.
+   Radio Lab links it to the author’s profile. Set `category` to Audio, Decode,
+   Explore or Measure and describe keys in `controls` (up to 160 characters).
+   Replace or remove the sample’s `preview.pbm`. Use a binary P4 capture with
+   a 128 × 64 bitmap. The capture is for Lab and does not use radio flash.
+2. Run `cargo generate-lockfile --offline`
    from `radio-apps`, then build from the root.
-3. Keep the display title stable. It identifies an app during updates. Test EXIT,
+3. Keep the display title stable and increase the package version for each release.
+   Use a semantic version that fits in eight ASCII bytes, such as `1.2.0`.
+   Radio Lab offers Update only for a newer version. Test EXIT,
    include a screen capture and report the code size in your pull request.
-   Submit sources and required assets. The catalog is generated after review.
+   Submit sources and required assets. The site maintainer lists each tested digest separately.
 
 See [submission guidelines](https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md)
 for test fixtures and review criteria.
@@ -75,3 +81,16 @@ for test fixtures and review criteria.
 ---
 
 **Development disclosure** · Agentic AI helped develop the firmware, SDK, apps and tests.
+
+## Button guides
+
+In the app manifest under `[package.metadata.clearwave]`, add one row per action. Lab shows the keycaps in the Apps tab. Multiple keys are alternatives unless `sequence = true`. For a key with several uses, describe when each applies.
+
+```toml
+buttons = [
+    { keys = ["UP", "DOWN"], action = "Browse stations." },
+    { keys = ["0–9", "M"], sequence = true, action = "Enter a frequency and confirm." },
+]
+```
+
+The catalog stores these rows separately from the executable. Older entries can use the plain `controls` summary.

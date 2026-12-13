@@ -17,8 +17,11 @@ impl Device for Radio {
     fn text(&mut self, x: u8, y: u8, text: &[u8]) {
         Radio::text(self, x, y, Font::Normal, text, true);
     }
-    fn bar(&mut self, x: u8, y: u8, width: u8) {
-        self.fill(x, y, width, 4, true);
+    fn tiny(&mut self, x: u8, y: u8, text: &[u8]) {
+        Radio::text(self, x, y, Font::Tiny, text, true);
+    }
+    fn rect(&mut self, x: u8, y: u8, w: u8, h: u8) {
+        self.fill(x, y, w, h, true);
     }
     fn tune(&mut self, f: u32) -> bool {
         Radio::tune(self, f, Modulation::Fm)

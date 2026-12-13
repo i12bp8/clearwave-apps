@@ -18,7 +18,7 @@ TOOLS = ROOT / ".reference/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin"
 CODE_BASE = 0x2000_0000
 CODE_MAX = 0x1000 - 4  # the last word holds the SDK's API pointer
 ASSET_MAX = 0x1000 - 0x40 - 32
-API_LEVEL = 1
+API_LEVEL = 2
 
 
 def tool(name):

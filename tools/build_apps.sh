@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # Build the installable apps in radio-apps/, package them, and write the
-# catalog the Lab installs from (simulator/web/apps/).
+# private candidate list (target/app-candidates/).
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 if [[ -x "$root/.reference/cargo-home/bin/cargo" ]]; then
@@ -12,6 +12,6 @@ fi
 export RUSTFLAGS="-Ctarget-cpu=cortex-m0plus -Clink-arg=-Tapp.x -Crelocation-model=static --remap-path-prefix=$root=/clearwave"
 export SOURCE_DATE_EPOCH=0
 (cd "$root/radio-apps" && cargo build --locked --offline --release)
-out="$root/simulator/web/apps"
+out="$root/target/app-candidates"
 mkdir -p "$out"
 python3 "$root/tools/app_catalog.py" "$root/radio-apps" "$out"
