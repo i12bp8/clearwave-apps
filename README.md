@@ -16,23 +16,16 @@
 </p>
 
 > [!CAUTION]
-> **Only transmit where your licence allows it.** Some examples request transmission on a transmit build. You alone are responsible for any transmission:
+> **Only transmit where your licence allows it.** The default build is receive-only. You alone are responsible for any transmission:
 > use only the frequencies, power levels and modes that your amateur radio licence,
 > or a licence-free service such as PMR446, permits in your country. Unlicensed
 > transmission can interfere with emergency, aviation and maritime services and can
 > lead to fines or confiscation of equipment. See the
 > [transmit guide](https://github.com/i12bp8/clearwave-firmware/blob/main/docs/transmit.md).
 
-## API 5 preview
+## API 5
 
-[Try Pulse in the simulator](https://i12bp8.github.io/clearwave-site/?demo=pulse) or see the [runtime reference](radio-apps/sdk/RUNTIME.md). The beta.11 installer supports API levels 1 and 2. Use the simulator for newer examples. The [firmware repository](https://github.com/i12bp8/clearwave-firmware/tree/main/simulator/runner) hosts the headless runner.
-
-## Pick a starting point
-
-Try **Channel Scout** in Radio Lab. Press ↑ and change the signal slider to
-test your screen with no cable. Save an editable `.cw` file or download a
-compiled `.cwa` package. The browser and the radio share the
-[script engine](radio-apps/script/src/engine.rs).
+[Try FM Radio](https://i12bp8.github.io/clearwave-site/?demo=fm-radio) or see the [SDK runtime guide](radio-apps/sdk/RUNTIME.md). The simulator and Radio Lab use one catalog built from this repository. Only packages with an owner-reviewed digest carry the Tested label.
 
 ## FM Radio
 
@@ -55,7 +48,7 @@ rustup toolchain install 1.92.0 --profile minimal --target thumbv6m-none-eabi
 bash tools/build_apps.sh
 ```
 
-Builds go to `target/app-candidates/`. The installer catalog only accepts reviewed packages. Selected examples have a separate browser preview. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
+Builds go to `target/app-candidates/`. Each merged app is included in both the simulator and Lab on the next successful site build. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
 Builds are offline once Rust is installed. No programming cable is needed.
 
 ## Add an app
@@ -74,7 +67,7 @@ Builds are offline once Rust is installed. No programming cable is needed.
    Use a semantic version that fits in eight ASCII bytes, such as `1.2.0`.
    Radio Lab offers Update only for a newer version. Test EXIT,
    include a screen capture and report the code size in your pull request.
-   Submit sources and required assets. The site maintainer lists each tested digest separately.
+   Submit sources and required assets. New builds are experimental until their exact digest has been reviewed.
 
 See [submission guidelines](https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md)
 for test fixtures and review criteria.

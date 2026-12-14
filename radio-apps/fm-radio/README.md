@@ -1,6 +1,6 @@
 # FM Radio 0.3.0
 
-Private app 1 of 5 for ClearWave beta.11 on the UV-K5(8) V3. Open Apps → Test a local app in Lab and select the .cwa file. On the radio, M 5 opens Apps.
+Try [FM Radio in the simulator](https://i12bp8.github.io/clearwave-site/?demo=fm-radio) or open [Apps in Radio Lab](https://i12bp8.github.io/clearwave-site/lab/#apps). Press M then 5 on your radio to open Apps.
 
 **Press M on No station to find a station.** Side 1 seeks the next station at any time during playback. You can also enter a known frequency directly. For a map, press Side 2. A sweep visits 441 positions across 64.0–108.0 MHz, starting just above the current station and wrapping once. Allow roughly 75–90 seconds without music. M tries the current frequency and EXIT cancels back to the original. A completed sweep tunes the strongest station that passed the tuner’s lock check. No station found returns to the original frequency.
 
