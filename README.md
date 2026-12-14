@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://i12bp8.github.io/clearwave-site/lab/#create">Open the script editor →</a></strong><br>
-  <sub><a href="https://i12bp8.github.io/clearwave-site/lab/#apps">Catalog</a> &nbsp; · &nbsp; <a href="https://i12bp8.github.io/clearwave-site/docs.html#doc-apps">App guide</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-firmware">Firmware</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md">Contribute</a></sub>
+  <strong><a href="https://i12bp8.github.io/clearwave-site/lab/#create">Get the Rust SDK →</a></strong><br>
+  <sub><a href="https://i12bp8.github.io/clearwave-site/lab/#apps">Catalog</a> &nbsp; · &nbsp; <a href="https://i12bp8.github.io/clearwave-site/docs.html#doc-build">App guide</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-firmware">Firmware</a> &nbsp; · &nbsp; <a href="https://github.com/i12bp8/clearwave-apps/blob/main/CONTRIBUTING.md">Contribute</a></sub>
 </p>
 
 > [!CAUTION]
@@ -23,23 +23,23 @@
 > lead to fines or confiscation of equipment. See the
 > [transmit guide](https://github.com/i12bp8/clearwave-firmware/blob/main/docs/transmit.md).
 
-## API 5
+## Try the apps
 
 [Try FM Radio](https://i12bp8.github.io/clearwave-site/?demo=fm-radio) or see the [SDK runtime guide](radio-apps/sdk/RUNTIME.md). The simulator and Radio Lab use one catalog built from this repository. Only packages with an owner-reviewed digest carry the Tested label.
 
-## FM Radio
+### FM Radio
 
 Open [Apps in Lab](https://i12bp8.github.io/clearwave-site/lab/#apps) to add FM Radio. Press M then 5 on your radio. The button guide shows how to seek a station, scan the band and save favorites.
 
 [FM Radio source](radio-apps/fm-radio/src/main.rs) · [Button metadata](radio-apps/fm-radio/Cargo.toml)
 
-## Spectrum
+### Spectrum
 
 [Try Spectrum](https://i12bp8.github.io/clearwave-site/?demo=spectrum) or [view the source](radio-apps/spectrum/). Use Up and Down to tune. Press M for FM listening, peak selection, span, waterfall and freeze. EXIT goes back.
 
 Native apps have full access to the radio. Only install software you trust.
 
-Classic apps have 4,092 bytes of code and 4,000 bytes of assets. Big apps share 8,093 bytes between code and assets. API 5 lets multiple installed modules share a single RAM window.
+Classic apps have 4,092 bytes of code and 4,000 bytes of assets. Big apps restart into app mode and share 8,093 bytes between code and assets. The RAM image can reach 9 KiB including zero-initialized data. API 5 lets multiple installed modules share a single RAM window.
 
 ## Build locally
 
@@ -52,7 +52,7 @@ rustup toolchain install 1.92.0 --profile minimal --target thumbv6m-none-eabi
 bash tools/build_apps.sh
 ```
 
-Builds go to `target/app-candidates/`. Each merged app is included in both the simulator and Lab on the next successful site build. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. A changed binary needs a new review.
+Builds go to `target/app-candidates/`. Each merged app is included in both the simulator and Lab on the next successful site build. Open **Apps → Test a local app** in Lab and choose one trusted package to see its SHA-256. Test the exact package before pushing or requesting a listing. Each changed binary needs a new version and hardware review. FM Radio uses a pinned build, so rebuilding from main can produce a different digest.
 Builds are offline once Rust is installed. No programming cable is needed.
 
 ## Add an app
