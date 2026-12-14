@@ -1,0 +1,27 @@
+[package]
+name = "spectrum"
+version = "0.2.1"
+description = "Explore 128 channels with a live trace, fading peaks and a scrolling waterfall. Freeze a sweep and listen at the cursor."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+build = "../sdk/build-app.rs"
+
+[dependencies]
+clearwave-app = { path = "../sdk" }
+
+[package.metadata.clearwave]
+title = "Spectrum"
+github = "i12bp8"
+category = "Explore"
+api = 4
+big = true
+buttons = [
+    { keys = ["UP", "DOWN"], action = "Move the cursor one channel. Scroll at either edge." },
+    { keys = ["1"], action = "Cycle span around the cursor." },
+    { keys = ["2"], action = "Switch between waterfall and tall spectrum." },
+    { keys = ["3"], action = "Jump to the strongest channel." },
+    { keys = ["*"], action = "Freeze or resume the sweep." },
+    { keys = ["M"], action = "Open options. Use Up or Down and M to select. EXIT goes back." },
+    { keys = ["EXIT"], action = "Close." },
+]

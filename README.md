@@ -33,6 +33,10 @@ Open [Apps in Lab](https://i12bp8.github.io/clearwave-site/lab/#apps) to add FM 
 
 [FM Radio source](radio-apps/fm-radio/src/main.rs) · [Button metadata](radio-apps/fm-radio/Cargo.toml)
 
+## Spectrum
+
+[Try Spectrum](https://i12bp8.github.io/clearwave-site/?demo=spectrum) or [view the source](radio-apps/spectrum/). Use Up and Down to tune. Press M for FM listening, peak selection, span, waterfall and freeze. EXIT goes back.
+
 Native apps have full access to the radio. Only install software you trust.
 
 Classic apps have 4,092 bytes of code and 4,000 bytes of assets. Big apps share 8,093 bytes between code and assets. API 5 lets multiple installed modules share a single RAM window.

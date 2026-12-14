@@ -23,3 +23,10 @@ version = "1.1.0"
 dependencies = [
  "clearwave-app",
 ]
+
+[[package]]
+name = "spectrum"
+version = "0.2.1"
+dependencies = [
+ "clearwave-app",
+]
